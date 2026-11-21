@@ -1,0 +1,63 @@
+{
+  "name": "ffmpeg-kenburns",
+  "version": "0.1.0",
+  "description": "Smooth Ken Burns push-ins and pans on still images with FFmpeg's zoompan, without the stair-step jitter.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ffmpeg-kenburns": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ffmpeg",
+    "ken-burns",
+    "kenburns",
+    "zoompan",
+    "video",
+    "slideshow",
+    "pan-zoom",
+    "push-in",
+    "still-image"
+  ],
+  "homepage": "https://github.com/treza-labs/ffmpeg-kenburns#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/treza-labs/ffmpeg-kenburns.git"
+  },
+  "bugs": {
+    "url": "https://github.com/treza-labs/ffmpeg-kenburns/issues"
+  },
+  "author": "Treza Labs, Inc. <hello@trezalabs.com>",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
