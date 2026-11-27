@@ -34,16 +34,24 @@ This package builds that filter for you, for every move and easing below, and ad
 
 ## Install
 
+ffmpeg-kenburns is not on npm yet; the npm package is coming. Until then, build it from GitHub:
+
 ```sh
-npm install ffmpeg-kenburns
+git clone https://github.com/treza-labs/ffmpeg-kenburns
+cd ffmpeg-kenburns
+npm install
+npm run build
+npm link    # puts the ffmpeg-kenburns command on your PATH
 ```
+
+To use the API in a project, run `npm install /path/to/ffmpeg-kenburns` there after the build.
 
 Node 18 or later. Rendering needs `ffmpeg` on your PATH (or pass `ffmpegPath`); the filter builders do not.
 
 ## CLI
 
 ```sh
-npx ffmpeg-kenburns photo.jpg out.mp4 --motion zoomIn --duration 5 --size 1080x1920 --ease easeInOut
+ffmpeg-kenburns photo.jpg out.mp4 --motion zoomIn --duration 5 --size 1080x1920 --ease easeInOut
 ```
 
 | Option | Default | |
@@ -63,10 +71,10 @@ npx ffmpeg-kenburns photo.jpg out.mp4 --motion zoomIn --duration 5 --size 1080x1
 
 ```sh
 # See the ffmpeg command it would run
-npx ffmpeg-kenburns photo.jpg out.mp4 --motion panLeft --size 1080x1920 --print
+ffmpeg-kenburns photo.jpg out.mp4 --motion panLeft --size 1080x1920 --print
 
 # Check how evenly any video moves, frame to frame
-npx ffmpeg-kenburns --measure out.mp4
+ffmpeg-kenburns --measure out.mp4
 ```
 
 ## API
@@ -170,7 +178,7 @@ Each frame is differenced against the one before it, and the mean luma of that d
 ffmpeg -i out.mp4 -vf "tblend=all_mode=difference,signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG:file=-" -f null -
 ```
 
-`npx ffmpeg-kenburns --measure out.mp4` runs the same thing. For a steady move across a detailed picture the series is even: each frame changes about as much as its neighbours. A stair-stepping move shows frames that barely change (the window did not move) followed by frames that change a lot (it caught up). From the series:
+`ffmpeg-kenburns --measure out.mp4` runs the same thing. For a steady move across a detailed picture the series is even: each frame changes about as much as its neighbours. A stair-stepping move shows frames that barely change (the window did not move) followed by frames that change a lot (it caught up). From the series:
 
 - **stall**: a frame whose difference is under half the mean of the 9 frames around it
 - **spike**: a frame whose difference is over 1.5 times that mean
