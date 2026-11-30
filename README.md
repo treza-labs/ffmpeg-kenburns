@@ -34,17 +34,11 @@ This package builds that filter for you, for every move and easing below, and ad
 
 ## Install
 
-ffmpeg-kenburns is not on npm yet; the npm package is coming. Until then, build it from GitHub:
-
 ```sh
-git clone https://github.com/treza-labs/ffmpeg-kenburns
-cd ffmpeg-kenburns
-npm install
-npm run build
-npm link    # puts the ffmpeg-kenburns command on your PATH
+npm install ffmpeg-kenburns       # the API, in a project
+npm install -g ffmpeg-kenburns    # the ffmpeg-kenburns command
+npx ffmpeg-kenburns photo.jpg out.mp4 --motion zoomIn   # or run it once without installing
 ```
-
-To use the API in a project, run `npm install /path/to/ffmpeg-kenburns` there after the build.
 
 Node 18 or later. Rendering needs `ffmpeg` on your PATH (or pass `ffmpegPath`); the filter builders do not.
 
